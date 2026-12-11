@@ -462,18 +462,18 @@ export default function ConnectStage({ settings, onUpdateSettings, runtime, onRu
 
           <ol className="space-y-3 text-xs text-slate-300">
             <li className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5">
-              <div className="font-bold text-white">STEP 1. creator-os 폴더를 집 맥으로 복사 (AirDrop / iCloud / GitHub)</div>
-              <p className="text-[11px] text-slate-400">
-                <code className="text-sky-300">node_modules</code> 빼고 복사하거나, 비공개 GitHub 저장소에 올려 집 맥에서 clone 하세요.
-              </p>
-            </li>
-
-            <li className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5">
-              <div className="font-bold text-white">STEP 2. 집 맥에서 최초 1회 자동 세팅 실행</div>
+              <div className="font-bold text-white">STEP 1. 집 맥 터미널에 아래 1줄 복사·실행 (복제 + 자동 세팅 + 실행)</div>
               <div className="flex items-center justify-between gap-2 rounded bg-slate-950 px-2.5 py-2 font-mono text-[11px] text-emerald-300">
-                <span>cd creator-os &amp;&amp; ./setup-mac.sh</span>
+                <span className="break-all">
+                  git clone https://github.com/DigitalDanie1/creator-os.git &amp;&amp; cd creator-os &amp;&amp; ./setup-mac.sh
+                </span>
                 <button
-                  onClick={() => copyVal('setup', 'cd creator-os && ./setup-mac.sh')}
+                  onClick={() =>
+                    copyVal(
+                      'setup',
+                      'git clone https://github.com/DigitalDanie1/creator-os.git && cd creator-os && ./setup-mac.sh'
+                    )
+                  }
                   className="text-slate-400 hover:text-white cursor-pointer shrink-0"
                 >
                   {copied === 'setup' ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
@@ -485,7 +485,7 @@ export default function ConnectStage({ settings, onUpdateSettings, runtime, onRu
             </li>
 
             <li className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5">
-              <div className="font-bold text-white">STEP 3. 다음부터는 더블클릭 한 번으로 실행!</div>
+              <div className="font-bold text-white">STEP 2. 다음부터는 더블클릭 한 번으로 실행!</div>
               <p className="text-[11px] text-slate-400">
                 폴더 안의 <code className="text-sky-300">start-creator-os.command</code> 파일을 더블클릭하면 서버와 브라우저가 자동으로 열립니다.
               </p>
