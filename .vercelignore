@@ -1,0 +1,7 @@
+/data/
+/.git/
+*.mp4
+*.wav
+*.mp3
+*.command
+setup-mac.sh
